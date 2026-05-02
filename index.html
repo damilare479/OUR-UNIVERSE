@@ -1,0 +1,3703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Universe · Damilare & Ifemi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cinzel:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   ROOT & TOKENS
+═══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --midnight: #05060f;
+  --deep: #0a0b1a;
+  --void: #0e0f22;
+  --surface: #13142b;
+  --surface-2: #1a1b35;
+  --surface-3: #202140;
+  --border: rgba(200,170,130,0.12);
+  --border-warm: rgba(200,170,130,0.25);
+  --rose-gold: #c8a882;
+  --rose-light: #e8c9a0;
+  --rose-dim: rgba(200,168,130,0.6);
+  --blush: #d4a0a0;
+  --lavender: #9b8ec4;
+  --teal: #6ab5b0;
+  --cream: #f5ede0;
+  --text-primary: #f0e8dc;
+  --text-secondary: #b8a898;
+  --text-dim: #6e6258;
+  --dami-color: #6ab5b0;
+  --dami-glow: rgba(106,181,176,0.3);
+  --aisha-color: #d4a0a0;
+  --aisha-glow: rgba(212,160,160,0.3);
+  --joint-color: #c8a882;
+  --joint-glow: rgba(200,168,130,0.3);
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Cormorant Garamond', serif;
+  --font-ui: 'DM Sans', sans-serif;
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --ease-bounce: cubic-bezier(0.34,1.56,0.64,1);
+  --ease-smooth: cubic-bezier(0.4,0,0.2,1);
+  --ease-expo: cubic-bezier(0.16,1,0.3,1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--midnight);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ═══════════════════════════════════════════════
+   STARFIELD CANVAS
+═══════════════════════════════════════════════ */
+#starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════
+   NEBULA BLOBS
+═══════════════════════════════════════════════ */
+.nebula {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+  animation: nebula-drift 20s ease-in-out infinite alternate;
+}
+.nebula-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(ellipse, rgba(106,181,176,0.08) 0%, transparent 70%);
+  top: -200px; left: -200px;
+  animation-delay: 0s;
+}
+.nebula-2 {
+  width: 800px; height: 600px;
+  background: radial-gradient(ellipse, rgba(212,160,160,0.07) 0%, transparent 70%);
+  bottom: -200px; right: -200px;
+  animation-delay: -7s;
+}
+.nebula-3 {
+  width: 500px; height: 500px;
+  background: radial-gradient(ellipse, rgba(155,142,196,0.06) 0%, transparent 70%);
+  top: 40%; left: 40%;
+  animation-delay: -14s;
+}
+@keyframes nebula-drift {
+  0% { transform: translate(0,0) scale(1); }
+  100% { transform: translate(40px,30px) scale(1.05); }
+}
+
+/* ═══════════════════════════════════════════════
+   MAIN WRAPPER
+═══════════════════════════════════════════════ */
+#app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ═══════════════════════════════════════════════
+   HERO HEADER
+═══════════════════════════════════════════════ */
+.hero-header {
+  text-align: center;
+  padding: 60px 20px 40px;
+  position: relative;
+}
+
+.hero-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  pointer-events: none;
+  opacity: 0.15;
+}
+
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--rose-gold);
+}
+.orbit-ring-1 { width: 200px; height: 200px; top: 50px; left: 50px; animation: spin-slow 30s linear infinite; }
+.orbit-ring-2 { width: 280px; height: 280px; top: 10px; left: 10px; animation: spin-slow 45s linear infinite reverse; border-style: dashed; }
+.orbit-dot {
+  position: absolute;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--rose-gold);
+  top: -3px; left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px var(--rose-gold);
+}
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+
+.couple-names {
+  font-family: var(--font-display);
+  font-size: clamp(12px, 2vw, 14px);
+  letter-spacing: 0.3em;
+  color: var(--rose-dim);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  opacity: 0;
+  animation: fade-up 1s var(--ease-expo) 0.2s forwards;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, var(--cream) 0%, var(--rose-gold) 40%, var(--lavender) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+  opacity: 0;
+  animation: fade-up 1s var(--ease-expo) 0.4s forwards;
+}
+
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-top: 12px;
+  opacity: 0;
+  animation: fade-up 1s var(--ease-expo) 0.6s forwards;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════════
+   DATE / TIME DISPLAY
+═══════════════════════════════════════════════ */
+.datetime-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  padding: 16px 24px;
+  background: rgba(255,255,255,0.02);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin: 0 24px;
+  border-radius: var(--r-lg);
+  opacity: 0;
+  animation: fade-up 1s var(--ease-expo) 0.8s forwards;
+}
+
+.dt-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.dt-label {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.dt-value {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--rose-gold);
+  letter-spacing: 0.1em;
+}
+
+.dt-divider {
+  width: 1px;
+  height: 30px;
+  background: var(--border);
+}
+
+/* ═══════════════════════════════════════════════
+   PROGRESS CONSTELLATION (couples stats)
+═══════════════════════════════════════════════ */
+.constellation-strip {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fade-up 1s var(--ease-expo) 1s forwards;
+}
+
+.const-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 20px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-bounce), border-color 0.3s;
+  min-width: 140px;
+  cursor: pointer;
+}
+.const-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(200,168,130,0.05), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.const-card:hover { transform: translateY(-4px); border-color: var(--border-warm); }
+.const-card:hover::before { opacity: 1; }
+
+.const-icon { font-size: 24px; }
+.const-val {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--rose-gold);
+}
+.const-label {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* ═══════════════════════════════════════════════
+   MAIN NAV TABS
+═══════════════════════════════════════════════ */
+.main-nav {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5,6,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-tab {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border-radius: 100px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.3s var(--ease-smooth);
+  white-space: nowrap;
+}
+.nav-tab:hover {
+  color: var(--text-secondary);
+  background: rgba(255,255,255,0.04);
+}
+.nav-tab.active {
+  background: var(--surface-2);
+  border-color: var(--border-warm);
+  color: var(--rose-gold);
+}
+
+/* ═══════════════════════════════════════════════
+   SESSION SWITCHER (Daily / Monthly / Yearly)
+═══════════════════════════════════════════════ */
+.session-switcher {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  gap: 0;
+}
+
+.session-pill-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 4px;
+  display: flex;
+  gap: 0;
+}
+
+.session-pill {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 9px 24px;
+  border-radius: 100px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.35s var(--ease-smooth);
+  position: relative;
+}
+.session-pill.active {
+  background: linear-gradient(135deg, rgba(200,168,130,0.2), rgba(200,168,130,0.08));
+  color: var(--rose-gold);
+  box-shadow: 0 0 20px rgba(200,168,130,0.15) inset;
+}
+
+/* ═══════════════════════════════════════════════
+   OWNER SWITCHER (Damilare / Ifemi / Joint)
+═══════════════════════════════════════════════ */
+.owner-switcher {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 24px 20px;
+}
+
+.owner-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-bounce);
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-dim);
+}
+.owner-btn .owner-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-ui);
+  transition: all 0.3s;
+}
+.owner-btn.dami .owner-avatar { background: rgba(106,181,176,0.15); color: var(--dami-color); }
+.owner-btn.aisha .owner-avatar { background: rgba(212,160,160,0.15); color: var(--aisha-color); }
+.owner-btn.joint .owner-avatar { background: rgba(200,168,130,0.15); color: var(--joint-color); }
+
+.owner-btn.active.dami { border-color: rgba(106,181,176,0.4); background: rgba(106,181,176,0.06); color: var(--dami-color); }
+.owner-btn.active.aisha { border-color: rgba(212,160,160,0.4); background: rgba(212,160,160,0.06); color: var(--aisha-color); }
+.owner-btn.active.joint { border-color: rgba(200,168,130,0.4); background: rgba(200,168,130,0.06); color: var(--joint-color); }
+
+/* ═══════════════════════════════════════════════
+   PAGE SECTIONS
+═══════════════════════════════════════════════ */
+.page-section {
+  display: none;
+  animation: section-in 0.5s var(--ease-expo) forwards;
+  padding: 0 24px 80px;
+}
+.page-section.active { display: block; }
+
+@keyframes section-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════════
+   TASK CONTAINER
+═══════════════════════════════════════════════ */
+.tasks-container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════════════
+   ADD TASK FORM
+═══════════════════════════════════════════════ */
+.add-task-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 24px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.add-task-form::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rose-gold), transparent);
+  opacity: 0.4;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 150px;
+}
+
+.form-label {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.form-input, .form-select, .form-textarea {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 12px 16px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  width: 100%;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--rose-gold);
+  box-shadow: 0 0 0 3px rgba(200,168,130,0.08);
+}
+.form-input::placeholder { color: var(--text-dim); }
+.form-select { cursor: pointer; }
+.form-select option { background: var(--surface); }
+.form-textarea { resize: vertical; min-height: 70px; }
+
+.priority-group {
+  display: flex;
+  gap: 8px;
+}
+.priority-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.priority-btn.high.active   { border-color: #e07070; background: rgba(224,112,112,0.12); color: #e07070; }
+.priority-btn.medium.active { border-color: var(--rose-gold); background: rgba(200,168,130,0.12); color: var(--rose-gold); }
+.priority-btn.low.active    { border-color: var(--teal); background: rgba(106,181,176,0.12); color: var(--teal); }
+
+.add-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--r-md);
+  border: none;
+  background: linear-gradient(135deg, rgba(200,168,130,0.25) 0%, rgba(200,168,130,0.1) 100%);
+  border: 1px solid var(--border-warm);
+  color: var(--rose-gold);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-bounce);
+  margin-top: 4px;
+}
+.add-btn:hover {
+  background: linear-gradient(135deg, rgba(200,168,130,0.35) 0%, rgba(200,168,130,0.18) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200,168,130,0.15);
+}
+.add-btn:active { transform: translateY(0); }
+
+/* ═══════════════════════════════════════════════
+   PROGRESS RING (per-session)
+═══════════════════════════════════════════════ */
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+}
+
+.progress-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.progress-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--text-primary);
+}
+.progress-sub {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.progress-ring-wrap {
+  position: relative;
+  width: 80px; height: 80px;
+}
+.progress-ring-wrap svg { transform: rotate(-90deg); }
+.ring-track { stroke: var(--surface-3); stroke-width: 6; fill: none; }
+.ring-fill {
+  stroke: var(--rose-gold);
+  stroke-width: 6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  transition: stroke-dashoffset 1s var(--ease-expo);
+  filter: drop-shadow(0 0 6px var(--rose-gold));
+}
+.ring-pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--rose-gold);
+}
+
+/* ═══════════════════════════════════════════════
+   TASK CARDS
+═══════════════════════════════════════════════ */
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-smooth);
+  position: relative;
+  overflow: hidden;
+  animation: card-in 0.4s var(--ease-expo) both;
+}
+.task-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  border-radius: 4px 0 0 4px;
+  background: var(--border);
+  transition: background 0.3s;
+}
+.task-card.priority-high::before   { background: #e07070; box-shadow: 0 0 8px #e07070; }
+.task-card.priority-medium::before { background: var(--rose-gold); box-shadow: 0 0 8px var(--rose-gold); }
+.task-card.priority-low::before    { background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+
+.task-card:hover {
+  border-color: var(--border-warm);
+  transform: translateX(4px);
+  background: var(--surface-2);
+}
+
+.task-card.done {
+  opacity: 0.5;
+}
+.task-card.done .task-title { text-decoration: line-through; }
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ─── Checkbox ─── */
+.task-check {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-warm);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s var(--ease-bounce);
+  background: transparent;
+  cursor: pointer;
+  margin-top: 1px;
+}
+.task-check:hover {
+  border-color: var(--rose-gold);
+  box-shadow: 0 0 12px var(--joint-glow);
+}
+.task-check.checked {
+  background: var(--rose-gold);
+  border-color: var(--rose-gold);
+  box-shadow: 0 0 16px rgba(200,168,130,0.4);
+}
+.task-check.checked::after {
+  content: '✓';
+  color: var(--midnight);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: var(--font-ui);
+}
+
+/* ─── Task body ─── */
+.task-body { flex: 1; min-width: 0; }
+.task-title {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.task-note {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.task-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid;
+}
+.badge-time { border-color: rgba(200,168,130,0.3); color: var(--rose-dim); background: rgba(200,168,130,0.06); }
+.badge-owner-dami { border-color: rgba(106,181,176,0.3); color: var(--dami-color); background: rgba(106,181,176,0.06); }
+.badge-owner-aisha { border-color: rgba(212,160,160,0.3); color: var(--aisha-color); background: rgba(212,160,160,0.06); }
+.badge-owner-joint { border-color: rgba(200,168,130,0.3); color: var(--joint-color); background: rgba(200,168,130,0.06); }
+.badge-category { border-color: rgba(155,142,196,0.3); color: var(--lavender); background: rgba(155,142,196,0.06); }
+
+/* ─── Timer countdown ─── */
+.task-timer {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--rose-dim);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(200,168,130,0.15);
+  border-radius: 100px;
+  padding: 2px 10px;
+}
+.task-timer.overdue { color: #e07070; border-color: rgba(224,112,112,0.3); }
+.task-timer.soon { color: #f0c060; border-color: rgba(240,192,96,0.3); animation: pulse-soon 2s ease-in-out infinite; }
+@keyframes pulse-soon { 0%,100% { opacity:1; } 50% { opacity:0.6; } }
+
+.task-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.task-action-btn {
+  width: 32px; height: 32px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s;
+  color: var(--text-dim);
+}
+.task-action-btn:hover { background: var(--surface-3); color: var(--text-primary); border-color: var(--border-warm); }
+.task-action-btn.delete:hover { background: rgba(224,112,112,0.1); border-color: rgba(224,112,112,0.3); color: #e07070; }
+
+/* ═══════════════════════════════════════════════
+   EMPTY STATE
+═══════════════════════════════════════════════ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 60px 20px;
+  color: var(--text-dim);
+  text-align: center;
+}
+.empty-icon { font-size: 40px; opacity: 0.5; }
+.empty-title {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-style: italic;
+}
+.empty-sub {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+/* ═══════════════════════════════════════════════
+   PROGRESS SECTION (radar / detailed)
+═══════════════════════════════════════════════ */
+.progress-section {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.progress-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+@media (max-width: 600px) { .progress-grid { grid-template-columns: 1fr; } }
+
+.progress-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.progress-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  opacity: 0.04;
+}
+.progress-card.dami::after { background: var(--dami-color); }
+.progress-card.aisha::after { background: var(--aisha-color); }
+
+.pc-name {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.pc-name.dami { color: var(--dami-color); }
+.pc-name.aisha { color: var(--aisha-color); }
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.stat-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  width: 80px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+.stat-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--surface-3);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.stat-fill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 1.2s var(--ease-expo);
+}
+.stat-fill.dami { background: linear-gradient(90deg, var(--dami-color), rgba(106,181,176,0.5)); }
+.stat-fill.aisha { background: linear-gradient(90deg, var(--aisha-color), rgba(212,160,160,0.5)); }
+.stat-pct {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--text-secondary);
+  width: 36px;
+  text-align: right;
+}
+
+/* ═══════════════════════════════════════════════
+   LOVE NOTE / JOURNAL SECTION
+═══════════════════════════════════════════════ */
+.journal-section {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.journal-entry-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 24px;
+  margin-bottom: 24px;
+  position: relative;
+}
+.journal-entry-form::before {
+  content: '"';
+  position: absolute;
+  top: 16px; left: 24px;
+  font-family: var(--font-display);
+  font-size: 80px;
+  color: var(--rose-gold);
+  opacity: 0.07;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.journal-title-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-primary);
+  padding: 8px 0 12px;
+  margin-bottom: 12px;
+  width: 100%;
+  outline: none;
+}
+.journal-title-input::placeholder { color: var(--text-dim); font-style: italic; }
+.journal-title-input:focus { border-bottom-color: var(--rose-gold); }
+
+.journal-body-input {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-secondary);
+  padding: 8px 0;
+  width: 100%;
+  resize: none;
+  min-height: 100px;
+  outline: none;
+  font-style: italic;
+}
+.journal-body-input::placeholder { color: var(--text-dim); }
+
+.journal-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.mood-selector {
+  display: flex;
+  gap: 8px;
+}
+.mood-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s var(--ease-bounce);
+}
+.mood-btn:hover { transform: scale(1.2); border-color: var(--border-warm); }
+.mood-btn.selected { background: var(--surface-3); border-color: var(--rose-gold); transform: scale(1.15); }
+
+.save-note-btn {
+  padding: 10px 24px;
+  border-radius: 100px;
+  border: 1px solid var(--border-warm);
+  background: rgba(200,168,130,0.1);
+  color: var(--rose-gold);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-bounce);
+}
+.save-note-btn:hover {
+  background: rgba(200,168,130,0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(200,168,130,0.1);
+}
+
+/* ─── Journal entries list ─── */
+.journal-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.journal-entry-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  animation: card-in 0.4s var(--ease-expo) both;
+}
+.journal-entry-card:hover { border-color: var(--border-warm); }
+
+.je-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+.je-title {
+  font-family: var(--font-body);
+  font-size: 19px;
+  color: var(--text-primary);
+}
+.je-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.je-mood { font-size: 18px; }
+.je-date {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+.je-owner {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 2px 10px;
+  border-radius: 100px;
+  border: 1px solid;
+}
+.je-owner.dami { border-color: rgba(106,181,176,0.3); color: var(--dami-color); }
+.je-owner.aisha { border-color: rgba(212,160,160,0.3); color: var(--aisha-color); }
+
+.je-body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════════════════════
+   GOALS TRACKER (Personal Growth section)
+═══════════════════════════════════════════════ */
+.goals-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 760px;
+  margin: 0 auto 24px;
+}
+@media (max-width: 600px) { .goals-grid { grid-template-columns: 1fr; } }
+
+.goal-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.goal-column-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+.goal-column-header .avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 13px;
+}
+.avatar.dami { background: rgba(106,181,176,0.15); color: var(--dami-color); border: 1px solid rgba(106,181,176,0.3); }
+.avatar.aisha { background: rgba(212,160,160,0.15); color: var(--aisha-color); border: 1px solid rgba(212,160,160,0.3); }
+.goal-column-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+}
+.goal-column-name.dami { color: var(--dami-color); }
+.goal-column-name.aisha { color: var(--aisha-color); }
+
+.goal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  transition: all 0.3s;
+  animation: card-in 0.4s var(--ease-expo) both;
+}
+.goal-card:hover { border-color: var(--border-warm); transform: translateY(-2px); }
+
+.goal-card-title {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.goal-card-note {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
+.goal-progress-bar {
+  height: 4px;
+  background: var(--surface-3);
+  border-radius: 100px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.goal-progress-fill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 1.2s var(--ease-expo);
+}
+.goal-progress-fill.dami { background: linear-gradient(90deg, var(--dami-color), rgba(106,181,176,0.4)); }
+.goal-progress-fill.aisha { background: linear-gradient(90deg, var(--aisha-color), rgba(212,160,160,0.4)); }
+
+.goal-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.goal-pct {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.goal-update-btn {
+  padding: 4px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.goal-update-btn:hover { border-color: var(--border-warm); color: var(--rose-gold); }
+
+.add-goal-form {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════════════
+   PROGRESS GAUGE (Donut)
+═══════════════════════════════════════════════ */
+.donut-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  padding: 24px;
+  flex-wrap: wrap;
+}
+.donut-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.donut-wrap svg { filter: drop-shadow(0 0 20px rgba(200,168,130,0.1)); }
+.donut-label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* ═══════════════════════════════════════════════
+   TOAST NOTIFICATION
+═══════════════════════════════════════════════ */
+#toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--surface-2);
+  border: 1px solid var(--border-warm);
+  border-radius: 100px;
+  padding: 12px 28px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--rose-gold);
+  z-index: 9999;
+  transition: transform 0.5s var(--ease-expo), opacity 0.3s;
+  opacity: 0;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  pointer-events: none;
+}
+#toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* ═══════════════════════════════════════════════
+   MODAL OVERLAY
+═══════════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5,6,15,0.8);
+  backdrop-filter: blur(12px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--r-xl);
+  padding: 32px;
+  max-width: 460px;
+  width: 100%;
+  transform: scale(0.95) translateY(16px);
+  transition: transform 0.4s var(--ease-expo);
+  position: relative;
+}
+.modal-overlay.open .modal-box { transform: scale(1) translateY(0); }
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px; right: 20px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+.modal-close:hover { background: var(--surface-3); color: var(--text-primary); }
+
+/* ═══════════════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 100px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-warm); }
+
+/* ═══════════════════════════════════════════════
+   FLOATING HEARTS
+═══════════════════════════════════════════════ */
+.floating-heart {
+  position: fixed;
+  pointer-events: none;
+  font-size: 18px;
+  z-index: 9000;
+  animation: heart-float 3s var(--ease-expo) forwards;
+}
+@keyframes heart-float {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-150px) scale(0.3); opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION HEADER
+═══════════════════════════════════════════════ */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.section-header-icon {
+  width: 36px; height: 36px;
+  border-radius: var(--r-sm);
+  background: rgba(200,168,130,0.1);
+  border: 1px solid rgba(200,168,130,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+.section-header-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+}
+.section-header-sub {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+/* ═══════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════ */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(200,168,130,0.08), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* ═══════════════════════════════════════════════
+   STREAK TRACKER
+═══════════════════════════════════════════════ */
+.streak-bar {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  padding: 16px;
+  flex-wrap: wrap;
+}
+.streak-dot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  color: var(--text-dim);
+  transition: all 0.3s var(--ease-bounce);
+  cursor: default;
+}
+.streak-dot.completed {
+  background: rgba(200,168,130,0.15);
+  border-color: var(--rose-gold);
+  color: var(--rose-gold);
+  box-shadow: 0 0 12px rgba(200,168,130,0.2);
+}
+.streak-dot.today {
+  border-color: var(--rose-gold);
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+@keyframes pulse-ring {
+  0%,100% { box-shadow: 0 0 0 0 rgba(200,168,130,0.3); }
+  50% { box-shadow: 0 0 0 6px rgba(200,168,130,0); }
+}
+
+/* ═══════════════════════════════════════════════
+   MILESTONE BANNER
+═══════════════════════════════════════════════ */
+.milestone-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  background: linear-gradient(135deg, rgba(200,168,130,0.08), rgba(155,142,196,0.05));
+  border: 1px solid rgba(200,168,130,0.2);
+  border-radius: var(--r-xl);
+  margin-bottom: 20px;
+}
+.milestone-icon { font-size: 28px; }
+.milestone-text {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+.milestone-val {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--rose-gold);
+  margin-top: 2px;
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media (max-width: 600px) {
+  .hero-title { font-size: 32px; }
+  .main-nav { overflow-x: auto; justify-content: flex-start; padding: 12px 16px; }
+  .nav-tab { padding: 8px 14px; font-size: 11px; }
+  .page-section { padding: 0 16px 80px; }
+  .datetime-bar { gap: 16px; }
+  .owner-switcher { gap: 6px; }
+  .owner-btn { padding: 8px 12px; font-size: 13px; }
+}
+/* ═══════════════════════════════════════════════
+   MEMORIES SECTION
+═══════════════════════════════════════════════ */
+.memories-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: 24px;
+}
+
+/* Upload Zone */
+.memory-upload-zone {
+  border-radius: var(--r-xl);
+  margin-bottom: 24px;
+  background: rgba(200,168,130,0.02);
+}
+.upload-drop-area {
+  border: 2px dashed var(--border-warm);
+  border-radius: var(--r-xl);
+  padding: 36px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-smooth);
+  position: relative;
+  overflow: hidden;
+}
+.upload-drop-area:hover, .upload-drop-area.drag-over {
+  border-color: var(--rose-gold);
+  background: rgba(200,168,130,0.06);
+  transform: scale(1.01);
+}
+/* The file input sits ONLY inside the drop area, not over the whole zone */
+.upload-drop-area input[type="file"] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  z-index: 1;
+}
+.upload-drop-area .upload-icon { font-size: 40px; margin-bottom: 12px; display: block; position: relative; z-index: 0; pointer-events: none; }
+.upload-drop-area .upload-title { font-family: var(--font-display); font-size: 20px; color: var(--rose-gold); margin-bottom: 6px; pointer-events: none; }
+.upload-drop-area .upload-sub { font-family: var(--font-ui); font-size: 12px; letter-spacing: 0.1em; color: var(--text-dim); text-transform: uppercase; pointer-events: none; }
+
+/* Meta form is OUTSIDE the drop area — completely separate */
+.upload-meta-form {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border-warm);
+  border-top: none;
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+  margin-top: -4px;
+}
+.upload-meta-form.visible { display: flex; }
+.upload-meta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.upload-meta-input {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 10px 14px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s;
+  flex: 1;
+  min-width: 140px;
+}
+.upload-meta-input::placeholder { color: var(--text-dim); font-style: italic; }
+.upload-meta-input:focus { border-color: var(--rose-gold); }
+#uploadPreviews {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#uploadPreviews img {
+  width: 80px; height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid rgba(200,168,130,0.4);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  animation: mem-card-in 0.4s var(--ease-expo) both;
+}
+
+/* Gallery filters */
+.gallery-filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.gallery-filter-btn {
+  padding: 7px 18px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.gallery-filter-btn.active, .gallery-filter-btn:hover {
+  border-color: var(--rose-gold);
+  color: var(--rose-gold);
+  background: rgba(200,168,130,0.08);
+}
+.gallery-count {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+/* ── The Constellation Gallery ── */
+.constellation-gallery {
+  columns: 3 240px;
+  column-gap: 16px;
+  margin-bottom: 40px;
+}
+@media (max-width: 600px) { .constellation-gallery { columns: 2 150px; } }
+
+.memory-card {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: all 0.4s var(--ease-expo);
+  animation: mem-card-in 0.6s var(--ease-expo) both;
+}
+.memory-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: var(--border-warm);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(200,168,130,0.08);
+  z-index: 2;
+}
+@keyframes mem-card-in {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.memory-card img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-expo);
+}
+.memory-card:hover img { transform: scale(1.04); }
+
+/* Polaroid style variant */
+.memory-card.style-polaroid {
+  background: #f8f2e8;
+  padding: 10px 10px 32px;
+  border: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  transform: rotate(var(--card-tilt, 0deg));
+}
+.memory-card.style-polaroid:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.03);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.memory-card.style-polaroid img { border-radius: 4px; }
+.memory-card.style-polaroid .mem-caption {
+  color: #3a2a1a;
+  text-align: center;
+  padding: 8px 4px 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Film strip style */
+.memory-card.style-film {
+  background: #0a0a0a;
+  border: 3px solid #1a1a1a;
+  border-top-width: 20px;
+  border-bottom-width: 20px;
+}
+.memory-card.style-film::before,
+.memory-card.style-film::after {
+  content: '⬛⬛⬛⬛⬛';
+  position: absolute;
+  left: 0; right: 0;
+  font-size: 6px;
+  letter-spacing: 4px;
+  color: #333;
+  text-align: center;
+  line-height: 1;
+}
+.memory-card.style-film::before { top: -16px; }
+.memory-card.style-film::after  { bottom: -16px; }
+
+/* Overlay on hover */
+.memory-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5,6,15,0.9) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+}
+.memory-card:hover .memory-overlay { opacity: 1; }
+.mem-caption {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+.mem-date {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--rose-dim);
+}
+.mem-heart {
+  position: absolute;
+  top: 12px; right: 12px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(5,6,15,0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(200,168,130,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  opacity: 0;
+  transition: all 0.3s var(--ease-bounce);
+  cursor: pointer;
+}
+.memory-card:hover .mem-heart { opacity: 1; transform: scale(1.1); }
+.mem-delete {
+  position: absolute;
+  top: 12px; left: 12px;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(224,112,112,0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(224,112,112,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  color: #e07070;
+  opacity: 0;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.memory-card:hover .mem-delete { opacity: 1; }
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+  backdrop-filter: blur(20px);
+}
+.lightbox.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.lightbox-inner {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.lightbox img {
+  max-width: 90vw;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: var(--r-lg);
+  box-shadow: 0 40px 120px rgba(0,0,0,0.8);
+  transform: scale(0.95);
+  transition: transform 0.4s var(--ease-expo);
+}
+.lightbox.open img { transform: scale(1); }
+.lightbox-caption {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--text-primary);
+  text-align: center;
+}
+.lightbox-date {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rose-dim);
+}
+.lightbox-close {
+  position: fixed;
+  top: 24px; right: 24px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.05);
+  color: var(--text-primary);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+  z-index: 501;
+}
+.lightbox-close:hover { background: rgba(255,255,255,0.12); }
+.lightbox-nav {
+  position: fixed;
+  top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,168,130,0.3);
+  background: rgba(5,6,15,0.7);
+  color: var(--rose-gold);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s var(--ease-bounce);
+}
+.lightbox-nav:hover { background: rgba(200,168,130,0.1); transform: translateY(-50%) scale(1.1); }
+.lightbox-nav.prev { left: 24px; }
+.lightbox-nav.next { right: 24px; }
+
+/* Memory stats banner */
+.memory-stats-banner {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.mem-stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  flex: 1;
+  min-width: 130px;
+}
+.mem-stat-pill .ms-icon { font-size: 22px; }
+.mem-stat-pill .ms-info { display: flex; flex-direction: column; }
+.mem-stat-pill .ms-val {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--rose-gold);
+  line-height: 1;
+}
+.mem-stat-pill .ms-label {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* View toggle */
+.view-toggle {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.view-btn {
+  width: 34px; height: 34px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  color: var(--text-dim);
+  transition: all 0.2s;
+}
+.view-btn.active, .view-btn:hover {
+  border-color: var(--rose-gold);
+  color: var(--rose-gold);
+  background: rgba(200,168,130,0.08);
+}
+
+/* Timeline view */
+.memory-timeline {
+  position: relative;
+  padding-left: 40px;
+  display: none;
+}
+.memory-timeline::before {
+  content: '';
+  position: absolute;
+  left: 14px; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border-warm), transparent);
+}
+.timeline-group {
+  margin-bottom: 32px;
+  position: relative;
+}
+.timeline-dot {
+  position: absolute;
+  left: -33px;
+  top: 4px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--rose-gold);
+  background: var(--midnight);
+  box-shadow: 0 0 12px rgba(200,168,130,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px;
+}
+.timeline-date {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rose-dim);
+  margin-bottom: 12px;
+}
+.timeline-photos {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.timeline-photo {
+  width: 120px; height: 90px;
+  border-radius: var(--r-md);
+  object-fit: cover;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.3s var(--ease-bounce);
+}
+.timeline-photo:hover {
+  transform: scale(1.08);
+  border-color: var(--rose-gold);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+</style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+
+<div class="nebula nebula-1"></div>
+<div class="nebula nebula-2"></div>
+<div class="nebula nebula-3"></div>
+
+<div id="app">
+
+  <!-- ═══ HERO ═══ -->
+  <header class="hero-header">
+    <div class="couple-names">Damilare · Aisha (Ifemi)</div>
+    <h1 class="hero-title">Our Universe</h1>
+    <p class="hero-subtitle">Every dream we chase, every goal we conquer — together.</p>
+  </header>
+
+  <!-- ═══ DATETIME BAR ═══ -->
+  <div class="datetime-bar" id="datetimeBar">
+    <div class="dt-item">
+      <span class="dt-label">Today</span>
+      <span class="dt-value" id="dtDate">—</span>
+    </div>
+    <div class="dt-divider"></div>
+    <div class="dt-item">
+      <span class="dt-label">Time</span>
+      <span class="dt-value" id="dtTime">—</span>
+    </div>
+    <div class="dt-divider"></div>
+    <div class="dt-item">
+      <span class="dt-label">Day</span>
+      <span class="dt-value" id="dtDay">—</span>
+    </div>
+    <div class="dt-divider"></div>
+    <div class="dt-item">
+      <span class="dt-label">Together Since</span>
+      <span class="dt-value" id="dtTogether">—</span>
+    </div>
+  </div>
+
+  <!-- ═══ CONSTELLATION STRIP ═══ -->
+  <div class="constellation-strip" id="constStrip">
+    <div class="const-card" onclick="spawnHearts(event)">
+      <span class="const-icon">✅</span>
+      <span class="const-val" id="statCompleted">0</span>
+      <span class="const-label">Completed</span>
+    </div>
+    <div class="const-card" onclick="spawnHearts(event)">
+      <span class="const-icon">🔥</span>
+      <span class="const-val" id="statStreak">0</span>
+      <span class="const-label">Day Streak</span>
+    </div>
+    <div class="const-card" onclick="spawnHearts(event)">
+      <span class="const-icon">⭐</span>
+      <span class="const-val" id="statTotal">0</span>
+      <span class="const-label">Total Goals</span>
+    </div>
+    <div class="const-card" onclick="spawnHearts(event)">
+      <span class="const-icon">💌</span>
+      <span class="const-val" id="statNotes">0</span>
+      <span class="const-label">Love Notes</span>
+    </div>
+    <div class="const-card" onclick="spawnHearts(event)">
+      <span class="const-icon">🌙</span>
+      <span class="const-val" id="statDays">1</span>
+      <span class="const-label">Days Together</span>
+    </div>
+  </div>
+
+  <!-- ═══ MAIN NAV ═══ -->
+  <nav class="main-nav">
+    <button class="nav-tab active" data-page="goals">Goals & Tasks</button>
+    <button class="nav-tab" data-page="growth">Personal Growth</button>
+    <button class="nav-tab" data-page="progress">Our Progress</button>
+    <button class="nav-tab" data-page="journal">Love Journal</button>
+    <button class="nav-tab" data-page="memories">📸 Memories</button>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       PAGE: GOALS & TASKS
+  ══════════════════════════════════════════════ -->
+  <section class="page-section active" id="page-goals">
+
+    <!-- Session switcher: Daily / Monthly / Yearly -->
+    <div class="session-switcher" style="margin-top:24px;">
+      <div class="session-pill-wrap">
+        <button class="session-pill active" data-session="daily">Daily</button>
+        <button class="session-pill" data-session="monthly">Monthly</button>
+        <button class="session-pill" data-session="yearly">Yearly</button>
+      </div>
+    </div>
+
+    <!-- Owner switcher -->
+    <div class="owner-switcher">
+      <button class="owner-btn dami active" data-owner="dami">
+        <div class="owner-avatar">D</div>
+        Damilare
+      </button>
+      <button class="owner-btn aisha" data-owner="aisha">
+        <div class="owner-avatar">A</div>
+        Ifemi
+      </button>
+      <button class="owner-btn joint" data-owner="joint">
+        <div class="owner-avatar">♾</div>
+        Joint
+      </button>
+    </div>
+
+    <div class="tasks-container">
+
+      <!-- Progress header -->
+      <div class="progress-header" id="progressHeader">
+        <div class="progress-left">
+          <div class="progress-title" id="progTitle">Daily · Damilare</div>
+          <div class="progress-sub" id="progSub">0 of 0 completed</div>
+        </div>
+        <div class="progress-ring-wrap">
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle class="ring-track" cx="40" cy="40" r="35"/>
+            <circle class="ring-fill" id="mainRingFill" cx="40" cy="40" r="35"/>
+          </svg>
+          <div class="ring-pct" id="mainRingPct">0%</div>
+        </div>
+      </div>
+
+      <!-- Streak dots (daily only) -->
+      <div class="streak-bar" id="streakBar"></div>
+
+      <!-- Add task form -->
+      <div class="add-task-form" id="addTaskForm">
+        <div class="form-row">
+          <div class="form-group" style="flex:2">
+            <label class="form-label">Task / Goal</label>
+            <input class="form-input" id="newTaskTitle" type="text" placeholder="What do we want to achieve?">
+          </div>
+          <div class="form-group" id="timeGroup">
+            <label class="form-label">Target Time</label>
+            <input class="form-input" id="newTaskTime" type="time">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-select" id="newTaskCategory">
+              <option value="health">🏃 Health</option>
+              <option value="work">💼 Work</option>
+              <option value="love">💕 Love</option>
+              <option value="learning">📚 Learning</option>
+              <option value="finance">💰 Finance</option>
+              <option value="spiritual">🙏 Spiritual</option>
+              <option value="fun">🎉 Fun</option>
+              <option value="other">⭐ Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Priority</label>
+            <div class="priority-group">
+              <button class="priority-btn high" data-priority="high">High</button>
+              <button class="priority-btn medium active" data-priority="medium">Med</button>
+              <button class="priority-btn low" data-priority="low">Low</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Note (optional)</label>
+            <textarea class="form-textarea" id="newTaskNote" placeholder="Any details or inspiration..."></textarea>
+          </div>
+        </div>
+        <button class="add-btn" id="addTaskBtn">＋ Add to Our Universe</button>
+      </div>
+
+      <!-- Tasks list -->
+      <div class="tasks-list" id="tasksList"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PAGE: PERSONAL GROWTH
+  ══════════════════════════════════════════════ -->
+  <section class="page-section" id="page-growth">
+    <div style="padding-top:24px;">
+      <div class="goals-grid">
+
+        <!-- Damilare Column -->
+        <div class="goal-column">
+          <div class="goal-column-header">
+            <div class="avatar dami">D</div>
+            <div>
+              <div class="goal-column-name dami">Damilare</div>
+              <div style="font-family:var(--font-ui);font-size:10px;letter-spacing:0.1em;color:var(--text-dim);text-transform:uppercase;">Personal Growth</div>
+            </div>
+          </div>
+          <div id="damiGoalsList"></div>
+          <button class="goal-update-btn" style="border:1px dashed var(--border);padding:12px;border-radius:var(--r-md);width:100%;font-size:11px;letter-spacing:0.1em;color:var(--text-dim);cursor:pointer;background:transparent;transition:all 0.2s;" onclick="openGoalModal('dami')">+ Add Damilare's Goal</button>
+        </div>
+
+        <!-- Aisha Column -->
+        <div class="goal-column">
+          <div class="goal-column-header">
+            <div class="avatar aisha">A</div>
+            <div>
+              <div class="goal-column-name aisha">Aisha (Ifemi)</div>
+              <div style="font-family:var(--font-ui);font-size:10px;letter-spacing:0.1em;color:var(--text-dim);text-transform:uppercase;">Personal Growth</div>
+            </div>
+          </div>
+          <div id="aishaGoalsList"></div>
+          <button class="goal-update-btn" style="border:1px dashed var(--border);padding:12px;border-radius:var(--r-md);width:100%;font-size:11px;letter-spacing:0.1em;color:var(--text-dim);cursor:pointer;background:transparent;transition:all 0.2s;" onclick="openGoalModal('aisha')">+ Add Ifemi's Goal</button>
+        </div>
+      </div>
+
+      <!-- Joint Growth Goals -->
+      <div style="max-width:760px;margin:0 auto;">
+        <div class="section-header">
+          <div class="section-header-icon">♾</div>
+          <div>
+            <div class="section-header-title">Joint Growth</div>
+            <div class="section-header-sub">Goals we build together</div>
+          </div>
+        </div>
+        <div id="jointGoalsList" style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px;"></div>
+        <button class="goal-update-btn" style="border:1px dashed rgba(200,168,130,0.3);padding:12px;border-radius:var(--r-md);width:100%;font-size:11px;letter-spacing:0.1em;color:var(--rose-dim);cursor:pointer;background:transparent;transition:all 0.2s;" onclick="openGoalModal('joint')">+ Add Joint Goal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PAGE: OUR PROGRESS
+  ══════════════════════════════════════════════ -->
+  <section class="page-section" id="page-progress">
+    <div class="progress-section" style="padding-top:24px;">
+
+      <div class="milestone-banner">
+        <div class="milestone-icon">🏆</div>
+        <div>
+          <div class="milestone-text">Combined goals conquered</div>
+          <div class="milestone-val" id="milestoneVal">0 Tasks</div>
+        </div>
+      </div>
+
+      <!-- Donut charts -->
+      <div class="donut-center">
+        <div class="donut-wrap">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="56" fill="none" stroke="var(--surface-3)" stroke-width="12"/>
+            <circle id="donutDami" cx="70" cy="70" r="56" fill="none" stroke="var(--dami-color)"
+              stroke-width="12" stroke-linecap="round"
+              stroke-dasharray="351.86" stroke-dashoffset="351.86"
+              transform="rotate(-90 70 70)"
+              style="transition:stroke-dashoffset 1.2s var(--ease-expo);filter:drop-shadow(0 0 8px var(--dami-color))"/>
+            <text x="70" y="65" text-anchor="middle" font-family="Cinzel,serif" font-size="22" fill="var(--dami-color)" id="donutDamiPct">0%</text>
+            <text x="70" y="82" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="var(--text-dim)" letter-spacing="2">DAMILARE</text>
+          </svg>
+          <div class="donut-label">Daily Completion</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+          <div style="font-family:var(--font-display);font-size:48px;color:var(--rose-gold);line-height:1;" id="coupleScore">0</div>
+          <div style="font-family:var(--font-ui);font-size:10px;letter-spacing:0.2em;color:var(--text-dim);text-transform:uppercase;">Love Points</div>
+          <div style="font-size:28px;">💫</div>
+        </div>
+
+        <div class="donut-wrap">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="56" fill="none" stroke="var(--surface-3)" stroke-width="12"/>
+            <circle id="donutAisha" cx="70" cy="70" r="56" fill="none" stroke="var(--aisha-color)"
+              stroke-width="12" stroke-linecap="round"
+              stroke-dasharray="351.86" stroke-dashoffset="351.86"
+              transform="rotate(-90 70 70)"
+              style="transition:stroke-dashoffset 1.2s var(--ease-expo);filter:drop-shadow(0 0 8px var(--aisha-color))"/>
+            <text x="70" y="65" text-anchor="middle" font-family="Cinzel,serif" font-size="22" fill="var(--aisha-color)" id="donutAishaPct">0%</text>
+            <text x="70" y="82" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="var(--text-dim)" letter-spacing="2">IFEMI</text>
+          </svg>
+          <div class="donut-label">Daily Completion</div>
+        </div>
+      </div>
+
+      <!-- Stats breakdown -->
+      <div class="progress-grid">
+        <div class="progress-card dami">
+          <div class="pc-name dami">Damilare</div>
+          <div class="stat-row">
+            <div class="stat-label">Daily</div>
+            <div class="stat-bar"><div class="stat-fill dami" id="sdDamiDaily" style="width:0%"></div></div>
+            <div class="stat-pct" id="spDamiDaily">0%</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">Monthly</div>
+            <div class="stat-bar"><div class="stat-fill dami" id="sdDamiMonthly" style="width:0%"></div></div>
+            <div class="stat-pct" id="spDamiMonthly">0%</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">Yearly</div>
+            <div class="stat-bar"><div class="stat-fill dami" id="sdDamiYearly" style="width:0%"></div></div>
+            <div class="stat-pct" id="spDamiYearly">0%</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">Growth</div>
+            <div class="stat-bar"><div class="stat-fill dami" id="sdDamiGrowth" style="width:0%"></div></div>
+            <div class="stat-pct" id="spDamiGrowth">0%</div>
+          </div>
+        </div>
+        <div class="progress-card aisha">
+          <div class="pc-name aisha">Aisha (Ifemi)</div>
+          <div class="stat-row">
+            <div class="stat-label">Daily</div>
+            <div class="stat-bar"><div class="stat-fill aisha" id="sdAishaDaily" style="width:0%"></div></div>
+            <div class="stat-pct" id="spAishaDaily">0%</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">Monthly</div>
+            <div class="stat-bar"><div class="stat-fill aisha" id="sdAishaMonthly" style="width:0%"></div></div>
+            <div class="stat-pct" id="spAishaMonthly">0%</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">Yearly</div>
+            <div class="stat-bar"><div class="stat-fill aisha" id="sdAishaYearly" style="width:0%"></div></div>
+            <div class="stat-pct" id="spAishaYearly">0%</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">Growth</div>
+            <div class="stat-bar"><div class="stat-fill aisha" id="sdAishaGrowth" style="width:0%"></div></div>
+            <div class="stat-pct" id="spAishaGrowth">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly streak calendar -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:24px;margin-bottom:20px;">
+        <div class="section-header" style="border:none;margin-bottom:12px;padding-bottom:0;">
+          <div class="section-header-icon">📅</div>
+          <div>
+            <div class="section-header-title">Weekly Rhythm</div>
+            <div class="section-header-sub">This week's activity</div>
+          </div>
+        </div>
+        <div class="streak-bar" id="weekStreakBar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PAGE: LOVE JOURNAL
+  ══════════════════════════════════════════════ -->
+  <section class="page-section" id="page-journal">
+    <div class="journal-section" style="padding-top:24px;">
+
+      <div class="section-header">
+        <div class="section-header-icon">📖</div>
+        <div>
+          <div class="section-header-title">Our Love Journal</div>
+          <div class="section-header-sub">Words between us</div>
+        </div>
+      </div>
+
+      <div class="journal-entry-form">
+        <input class="journal-title-input" id="noteTitle" type="text" placeholder="What's on your heart today?">
+        <textarea class="journal-body-input" id="noteBody" placeholder="Write your thoughts, dreams, appreciation..."></textarea>
+        <div class="journal-actions">
+          <div class="mood-selector">
+            <button class="mood-btn" data-mood="🌹">🌹</button>
+            <button class="mood-btn selected" data-mood="💕">💕</button>
+            <button class="mood-btn" data-mood="🌙">🌙</button>
+            <button class="mood-btn" data-mood="✨">✨</button>
+            <button class="mood-btn" data-mood="🔥">🔥</button>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <select class="form-select" id="noteOwner" style="padding:8px 14px;font-size:13px;border-radius:100px;">
+              <option value="dami">Damilare</option>
+              <option value="aisha">Aisha (Ifemi)</option>
+            </select>
+            <button class="save-note-btn" id="saveNoteBtn">Save Note</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="journal-entries" id="journalEntries"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PAGE: MEMORIES
+  ══════════════════════════════════════════════ -->
+  <section class="page-section" id="page-memories">
+    <div class="memories-section">
+
+      <!-- Stats banner -->
+      <div class="memory-stats-banner" id="memStatsBanner">
+        <div class="mem-stat-pill">
+          <span class="ms-icon">📸</span>
+          <div class="ms-info">
+            <span class="ms-val" id="memTotalCount">0</span>
+            <span class="ms-label">Memories</span>
+          </div>
+        </div>
+        <div class="mem-stat-pill">
+          <span class="ms-icon">🗓</span>
+          <div class="ms-info">
+            <span class="ms-val" id="memMonthCount">0</span>
+            <span class="ms-label">This Month</span>
+          </div>
+        </div>
+        <div class="mem-stat-pill">
+          <span class="ms-icon">❤️</span>
+          <div class="ms-info">
+            <span class="ms-val" id="memFavCount">0</span>
+            <span class="ms-label">Favourites</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upload zone -->
+      <div class="memory-upload-zone" id="uploadZone">
+        <!-- Drop area: file input lives ONLY here -->
+        <div class="upload-drop-area" id="uploadDropArea">
+          <input type="file" id="memoryFileInput" accept="image/*" multiple>
+          <span class="upload-icon">🌸</span>
+          <div class="upload-title">Drop your moments here</div>
+          <div class="upload-sub">or click to choose photos</div>
+        </div>
+        <!-- Meta form: completely outside the drop area, no file input overlay -->
+        <div class="upload-meta-form" id="uploadMetaRow">
+          <div id="uploadPreviews"></div>
+          <div class="upload-meta-row">
+            <input class="upload-meta-input" id="memCaption" type="text" placeholder="Caption this memory...">
+            <input class="upload-meta-input" id="memDateTag" type="date" style="max-width:180px;">
+            <select class="form-select upload-meta-input" id="memTag" style="max-width:160px;">
+              <option value="date">💕 Date</option>
+              <option value="adventure">🌍 Adventure</option>
+              <option value="home">🏠 Home</option>
+              <option value="celebration">🎉 Celebration</option>
+              <option value="everyday">☀️ Everyday</option>
+              <option value="milestone">🏆 Milestone</option>
+              <option value="silly">😂 Silly</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <button class="add-btn" id="confirmUploadBtn" style="flex:1;padding:12px 24px;font-size:11px;">✦ Save to Our Memories</button>
+            <button id="cancelUploadBtn" style="padding:12px 20px;border-radius:var(--r-md);border:1px solid var(--border);background:transparent;color:var(--text-dim);font-family:var(--font-ui);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter + view toggle bar -->
+      <div class="gallery-filter-bar">
+        <button class="gallery-filter-btn active" data-filter="all">All</button>
+        <button class="gallery-filter-btn" data-filter="date">💕 Dates</button>
+        <button class="gallery-filter-btn" data-filter="adventure">🌍 Adventures</button>
+        <button class="gallery-filter-btn" data-filter="celebration">🎉 Celebrations</button>
+        <button class="gallery-filter-btn" data-filter="favourites">❤️ Favourites</button>
+        <span class="gallery-count" id="galleryCount">0 photos</span>
+        <div class="view-toggle">
+          <button class="view-btn active" data-view="mosaic" title="Mosaic">⊞</button>
+          <button class="view-btn" data-view="polaroid" title="Polaroid">◻</button>
+          <button class="view-btn" data-view="timeline" title="Timeline">⋮</button>
+        </div>
+      </div>
+
+      <!-- Mosaic gallery -->
+      <div class="constellation-gallery" id="mosaicGallery"></div>
+
+      <!-- Timeline gallery -->
+      <div class="memory-timeline" id="timelineGallery"></div>
+
+      <!-- Empty state -->
+      <div id="memEmptyState" class="empty-state" style="display:none;">
+        <div class="empty-icon">🌸</div>
+        <div class="empty-title">No memories yet</div>
+        <div class="empty-sub">Upload your first photo together</div>
+      </div>
+
+    </div>
+  </section>
+
+</div><!-- end #app -->
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <button class="lightbox-nav prev" id="lightboxPrev">‹</button>
+  <button class="lightbox-nav next" id="lightboxNext">›</button>
+  <div class="lightbox-inner">
+    <img src="" alt="" id="lightboxImg">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <div class="lightbox-date" id="lightboxDate"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- Goal Modal -->
+<div class="modal-overlay" id="goalModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeGoalModal()">✕</button>
+    <div class="modal-title" id="goalModalTitle">Add Goal</div>
+    <div class="form-group" style="margin-bottom:14px;">
+      <label class="form-label">Goal Title</label>
+      <input class="form-input" id="goalTitleInput" type="text" placeholder="What do you want to achieve?">
+    </div>
+    <div class="form-group" style="margin-bottom:14px;">
+      <label class="form-label">Note / Why?</label>
+      <textarea class="form-textarea" id="goalNoteInput" placeholder="Why is this important?"></textarea>
+    </div>
+    <div class="form-row" style="margin-bottom:20px;">
+      <div class="form-group">
+        <label class="form-label">Starting Progress (%)</label>
+        <input class="form-input" id="goalProgressInput" type="number" min="0" max="100" value="0" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-select" id="goalCategoryInput">
+          <option value="health">🏃 Health</option>
+          <option value="career">💼 Career</option>
+          <option value="love">💕 Love</option>
+          <option value="learning">📚 Learning</option>
+          <option value="finance">💰 Finance</option>
+          <option value="spiritual">🙏 Spiritual</option>
+          <option value="fun">🎉 Fun</option>
+        </select>
+      </div>
+    </div>
+    <button class="add-btn" id="saveGoalBtn">✦ Save Goal</button>
+  </div>
+</div>
+
+<!-- Progress Update Modal -->
+<div class="modal-overlay" id="progressModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeProgressModal()">✕</button>
+    <div class="modal-title">Update Progress</div>
+    <div class="form-group" style="margin-bottom:20px;">
+      <label class="form-label">Progress (%)</label>
+      <input class="form-input" id="progressUpdateInput" type="range" min="0" max="100" value="0">
+      <div style="text-align:center;font-family:var(--font-display);font-size:28px;color:var(--rose-gold);margin-top:8px;" id="progressUpdateVal">0%</div>
+    </div>
+    <button class="add-btn" id="saveProgressBtn">Update Progress</button>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   STARFIELD
+═══════════════════════════════════════════════════════════ */
+(function() {
+  const canvas = document.getElementById('starfield');
+  const ctx = canvas.getContext('2d');
+  let W, H, stars = [], shootingStars = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Generate stars
+  for (let i = 0; i < 280; i++) {
+    stars.push({
+      x: Math.random() * 2000,
+      y: Math.random() * 2000,
+      r: Math.random() * 1.4,
+      alpha: Math.random() * 0.8 + 0.1,
+      speed: Math.random() * 0.003 + 0.001,
+      twinklePhase: Math.random() * Math.PI * 2,
+      color: Math.random() > 0.85 ? '#c8a882' : Math.random() > 0.7 ? '#9b8ec4' : '#ffffff'
+    });
+  }
+
+  function launchShootingStar() {
+    shootingStars.push({
+      x: Math.random() * W,
+      y: Math.random() * H * 0.5,
+      len: Math.random() * 120 + 60,
+      speed: Math.random() * 8 + 6,
+      angle: Math.PI / 4 + (Math.random() - 0.5) * 0.4,
+      alpha: 1,
+      life: 0,
+      maxLife: 60 + Math.random() * 30
+    });
+  }
+  setInterval(launchShootingStar, 4000 + Math.random() * 4000);
+
+  let t = 0;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    t += 0.005;
+
+    // Stars
+    stars.forEach(s => {
+      const twinkle = 0.5 + 0.5 * Math.sin(t * 80 * s.speed + s.twinklePhase);
+      ctx.beginPath();
+      ctx.arc(s.x % W, s.y % H, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.color;
+      ctx.globalAlpha = s.alpha * twinkle;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    });
+
+    // Shooting stars
+    shootingStars.forEach((ss, i) => {
+      ss.life++;
+      ss.x += Math.cos(ss.angle) * ss.speed;
+      ss.y += Math.sin(ss.angle) * ss.speed;
+      ss.alpha = 1 - ss.life / ss.maxLife;
+
+      const grad = ctx.createLinearGradient(
+        ss.x, ss.y,
+        ss.x - Math.cos(ss.angle) * ss.len,
+        ss.y - Math.sin(ss.angle) * ss.len
+      );
+      grad.addColorStop(0, `rgba(200,168,130,${ss.alpha})`);
+      grad.addColorStop(1, 'rgba(200,168,130,0)');
+      ctx.beginPath();
+      ctx.moveTo(ss.x, ss.y);
+      ctx.lineTo(ss.x - Math.cos(ss.angle) * ss.len, ss.y - Math.sin(ss.angle) * ss.len);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.5;
+      ctx.globalAlpha = ss.alpha;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      if (ss.life >= ss.maxLife) shootingStars.splice(i, 1);
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   STATE MANAGEMENT
+═══════════════════════════════════════════════════════════ */
+const STATE_KEY = 'ourUniverse_v3';
+
+function defaultState() {
+  return {
+    tasks: [],
+    goals: [],
+    notes: [],
+    streak: 0,
+    lastActiveDay: null,
+    coupleDate: '2026-02-07',
+    lovePoints: 0
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STATE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    // Strip any old base64 src from memories (legacy cleanup)
+    if (parsed.memories) parsed.memories = parsed.memories.map(m => ({ ...m, src: '' }));
+    return { ...defaultState(), ...parsed };
+  } catch { return defaultState(); }
+}
+
+function saveState() {
+  // Save state WITHOUT image src (images live in IndexedDB)
+  const toSave = {
+    ...state,
+    memories: (state.memories || []).map(m => {
+      const { src, ...rest } = m;
+      return rest;
+    })
+  };
+  try { localStorage.setItem(STATE_KEY, JSON.stringify(toSave)); } catch(e) { console.warn('localStorage save failed', e); }
+}
+
+let state = loadState();
+
+/* ── IndexedDB for image blobs ── */
+const IDB_NAME = 'ourUniverse_images';
+const IDB_STORE = 'photos';
+let idb = null;
+
+function openIDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = e => {
+      e.target.result.createObjectStore(IDB_STORE, { keyPath: 'id' });
+    };
+    req.onsuccess = e => { idb = e.target.result; resolve(idb); };
+    req.onerror   = e => reject(e);
+  });
+}
+
+function idbSaveImage(id, src) {
+  return new Promise((resolve, reject) => {
+    const tx = idb.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).put({ id: String(id), src });
+    tx.oncomplete = resolve;
+    tx.onerror    = reject;
+  });
+}
+
+function idbGetImage(id) {
+  return new Promise((resolve, reject) => {
+    const tx = idb.transaction(IDB_STORE, 'readonly');
+    const req = tx.objectStore(IDB_STORE).get(String(id));
+    req.onsuccess = e => resolve(e.target.result ? e.target.result.src : null);
+    req.onerror   = reject;
+  });
+}
+
+function idbDeleteImage(id) {
+  return new Promise((resolve, reject) => {
+    const tx = idb.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).delete(String(id));
+    tx.oncomplete = resolve;
+    tx.onerror    = reject;
+  });
+}
+
+async function idbGetAllImages() {
+  return new Promise((resolve, reject) => {
+    const tx = idb.transaction(IDB_STORE, 'readonly');
+    const req = tx.objectStore(IDB_STORE).getAll();
+    req.onsuccess = e => resolve(e.target.result || []);
+    req.onerror   = reject;
+  });
+}
+
+// Open IDB first, then hydrate memory srcs, then boot app
+let appReady = false;
+openIDB().then(async () => {
+  // Hydrate state.memories with src from IndexedDB
+  if (state.memories && state.memories.length) {
+    const allImgs = await idbGetAllImages();
+    const imgMap = {};
+    allImgs.forEach(img => { imgMap[img.id] = img.src; });
+    state.memories = state.memories.map(m => ({ ...m, src: imgMap[String(m.id)] || '' }));
+  }
+  appReady = true;
+  bootApp();
+}).catch(() => {
+  appReady = true;
+  bootApp();
+});
+
+/* ═══════════════════════════════════════════════════════════
+   CURRENT VIEW STATE
+═══════════════════════════════════════════════════════════ */
+let currentPage    = 'goals';
+let currentSession = 'daily';
+let currentOwner   = 'dami';
+let selectedPriority = 'medium';
+let selectedMood   = '💕';
+let goalModalOwner = 'dami';
+let progressGoalId = null;
+
+/* ═══════════════════════════════════════════════════════════
+   DATE / TIME
+═══════════════════════════════════════════════════════════ */
+function updateDateTime() {
+  const now = new Date();
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  document.getElementById('dtDate').textContent =
+    `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+  const h = now.getHours().toString().padStart(2,'0');
+  const m = now.getMinutes().toString().padStart(2,'0');
+  const s = now.getSeconds().toString().padStart(2,'0');
+  document.getElementById('dtTime').textContent = `${h}:${m}:${s}`;
+  document.getElementById('dtDay').textContent = days[now.getDay()];
+
+  const coupleDate = new Date(state.coupleDate || '2026-02-07');
+  const diffMs = now - coupleDate;
+  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+  const years = Math.floor(diffDays / 365);
+  const remDays = diffDays % 365;
+  document.getElementById('dtTogether').textContent =
+    diffDays < 0 ? 'Soon ✨' : years > 0 ? `${years}y ${remDays}d` : `${diffDays} days`;
+
+  const statDaysEl = document.getElementById('statDays');
+  if (statDaysEl) statDaysEl.textContent = Math.max(0, diffDays) || 1;
+}
+setInterval(updateDateTime, 1000);
+updateDateTime();
+
+/* ═══════════════════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════════════════ */
+document.querySelectorAll('.nav-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const page = btn.dataset.page;
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    currentPage = page;
+    if (page === 'progress') renderProgress();
+    if (page === 'growth') renderGoals();
+    if (page === 'journal') renderJournal();
+    if (page === 'memories') { setTimeout(renderMemories, 50); }
+  });
+});
+
+/* ═══════════════════════════════════════════════════════════
+   SESSION PILLS
+═══════════════════════════════════════════════════════════ */
+document.querySelectorAll('.session-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.session-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentSession = btn.dataset.session;
+    // Hide time field for non-daily
+    document.getElementById('timeGroup').style.display =
+      currentSession === 'daily' ? '' : 'none';
+    document.getElementById('streakBar').style.display =
+      currentSession === 'daily' ? '' : 'none';
+    renderTasks();
+  });
+});
+
+/* ═══════════════════════════════════════════════════════════
+   OWNER BUTTONS
+═══════════════════════════════════════════════════════════ */
+document.querySelectorAll('.owner-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.owner-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentOwner = btn.dataset.owner;
+    renderTasks();
+  });
+});
+
+/* ═══════════════════════════════════════════════════════════
+   PRIORITY BUTTONS
+═══════════════════════════════════════════════════════════ */
+document.querySelectorAll('.priority-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.priority-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedPriority = btn.dataset.priority;
+  });
+});
+
+/* ═══════════════════════════════════════════════════════════
+   MOOD BUTTONS
+═══════════════════════════════════════════════════════════ */
+document.querySelectorAll('.mood-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedMood = btn.dataset.mood;
+  });
+});
+
+/* ═══════════════════════════════════════════════════════════
+   ADD TASK
+═══════════════════════════════════════════════════════════ */
+document.getElementById('addTaskBtn').addEventListener('click', addTask);
+document.getElementById('newTaskTitle').addEventListener('keydown', e => {
+  if (e.key === 'Enter') addTask();
+});
+
+function addTask() {
+  const title = document.getElementById('newTaskTitle').value.trim();
+  if (!title) { showToast('Please enter a task title ✦'); return; }
+
+  const task = {
+    id: Date.now() + Math.random(),
+    title,
+    note: document.getElementById('newTaskNote').value.trim(),
+    time: document.getElementById('newTaskTime').value || null,
+    category: document.getElementById('newTaskCategory').value,
+    priority: selectedPriority,
+    session: currentSession,
+    owner: currentOwner,
+    done: false,
+    createdAt: new Date().toISOString(),
+    completedAt: null
+  };
+
+  state.tasks.unshift(task);
+  state.lovePoints += 5;
+  saveState();
+
+  document.getElementById('newTaskTitle').value = '';
+  document.getElementById('newTaskNote').value = '';
+  document.getElementById('newTaskTime').value = '';
+
+  renderTasks();
+  updateStats();
+  showToast('Task added to our universe ✦');
+  spawnHeartsCenter();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RENDER TASKS
+═══════════════════════════════════════════════════════════ */
+function renderTasks() {
+  const list = document.getElementById('tasksList');
+  const filtered = state.tasks.filter(t =>
+    t.session === currentSession && t.owner === currentOwner
+  );
+
+  const done = filtered.filter(t => t.done).length;
+  const total = filtered.length;
+  const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+  // Progress ring
+  const circumference = 2 * Math.PI * 35;
+  const offset = circumference - (pct / 100) * circumference;
+  const ring = document.getElementById('mainRingFill');
+  ring.style.strokeDashoffset = offset;
+  document.getElementById('mainRingPct').textContent = pct + '%';
+
+  // Owner label
+  const ownerLabels = { dami: 'Damilare', aisha: 'Aisha (Ifemi)', joint: 'Joint' };
+  const sessionLabels = { daily: 'Daily', monthly: 'Monthly', yearly: 'Yearly' };
+  document.getElementById('progTitle').textContent =
+    `${sessionLabels[currentSession]} · ${ownerLabels[currentOwner]}`;
+  document.getElementById('progSub').textContent =
+    `${done} of ${total} completed`;
+
+  // Streak (daily only)
+  if (currentSession === 'daily') renderStreak();
+
+  // Empty state
+  if (filtered.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">${currentOwner === 'joint' ? '🌍' : currentOwner === 'dami' ? '🌊' : '🌸'}</div>
+        <div class="empty-title">No ${sessionLabels[currentSession].toLowerCase()} tasks yet</div>
+        <div class="empty-sub">Add something beautiful above</div>
+      </div>`;
+    return;
+  }
+
+  // Sort: incomplete first, then by priority, then by time
+  const priorityOrder = { high: 0, medium: 1, low: 2 };
+  const sorted = [...filtered].sort((a, b) => {
+    if (a.done !== b.done) return a.done ? 1 : -1;
+    if (a.priority !== b.priority) return priorityOrder[a.priority] - priorityOrder[b.priority];
+    if (a.time && b.time) return a.time.localeCompare(b.time);
+    return 0;
+  });
+
+  list.innerHTML = sorted.map(task => buildTaskCard(task)).join('');
+
+  // Attach events
+  list.querySelectorAll('.task-check').forEach(el => {
+    el.addEventListener('click', e => { e.stopPropagation(); toggleTask(el.dataset.id); });
+  });
+  list.querySelectorAll('.task-action-btn.delete').forEach(el => {
+    el.addEventListener('click', e => { e.stopPropagation(); deleteTask(el.dataset.id); });
+  });
+}
+
+function buildTaskCard(task) {
+  const categoryEmojis = {
+    health:'🏃',work:'💼',love:'💕',learning:'📚',
+    finance:'💰',spiritual:'🙏',fun:'🎉',other:'⭐'
+  };
+  const ownerClass = { dami: 'badge-owner-dami', aisha: 'badge-owner-aisha', joint: 'badge-owner-joint' };
+  const ownerLabel = { dami: 'Damilare', aisha: 'Ifemi', joint: 'Both' };
+
+  let timerHTML = '';
+  if (task.time && task.session === 'daily' && !task.done) {
+    const now = new Date();
+    const [th, tm] = task.time.split(':').map(Number);
+    const target = new Date();
+    target.setHours(th, tm, 0, 0);
+    const diff = target - now;
+    const absDiff = Math.abs(diff);
+    const hh = Math.floor(absDiff / 3600000);
+    const mm = Math.floor((absDiff % 3600000) / 60000);
+
+    if (diff < 0) {
+      timerHTML = `<span class="task-timer overdue">⚠ ${hh}h ${mm}m overdue</span>`;
+    } else if (diff < 3600000) {
+      timerHTML = `<span class="task-timer soon">⏳ ${mm}m left</span>`;
+    } else {
+      timerHTML = `<span class="task-timer">🕐 in ${hh}h ${mm}m</span>`;
+    }
+  }
+
+  return `
+    <div class="task-card priority-${task.priority} ${task.done ? 'done' : ''}">
+      <div class="task-check ${task.done ? 'checked' : ''}" data-id="${task.id}"></div>
+      <div class="task-body">
+        <div class="task-title">${escapeHtml(task.title)}</div>
+        ${task.note ? `<div class="task-note">${escapeHtml(task.note)}</div>` : ''}
+        <div class="task-meta">
+          ${task.time ? `<span class="task-badge badge-time">🕐 ${task.time}</span>` : ''}
+          <span class="task-badge ${ownerClass[task.owner]}">${ownerLabel[task.owner]}</span>
+          <span class="task-badge badge-category">${categoryEmojis[task.category] || '⭐'} ${task.category}</span>
+          ${timerHTML}
+        </div>
+      </div>
+      <div class="task-actions">
+        <button class="task-action-btn delete" data-id="${task.id}" title="Delete">✕</button>
+      </div>
+    </div>`;
+}
+
+function toggleTask(id) {
+  const task = state.tasks.find(t => String(t.id) === String(id));
+  if (!task) return;
+  task.done = !task.done;
+  task.completedAt = task.done ? new Date().toISOString() : null;
+  if (task.done) {
+    state.lovePoints += 10;
+    showToast(task.done ? '✦ Task completed! Love points +10' : 'Task unchecked');
+    spawnHeartsCenter();
+  }
+  saveState();
+  renderTasks();
+  updateStats();
+}
+
+function deleteTask(id) {
+  state.tasks = state.tasks.filter(t => String(t.id) !== String(id));
+  saveState();
+  renderTasks();
+  updateStats();
+  showToast('Task removed');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   STREAK
+═══════════════════════════════════════════════════════════ */
+function renderStreak() {
+  const bar = document.getElementById('streakBar');
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const now = new Date();
+  const currentDay = now.getDay();
+  const dayOffset = currentDay === 0 ? 6 : currentDay - 1;
+
+  let html = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(now);
+    d.setDate(d.getDate() - dayOffset + i);
+    const isToday = i === dayOffset;
+    const isPast = i < dayOffset;
+    const dateStr = d.toISOString().split('T')[0];
+    const hasActivity = state.tasks.some(t =>
+      t.session === 'daily' && t.done && t.completedAt &&
+      t.completedAt.startsWith(dateStr)
+    );
+    const cls = hasActivity ? 'completed' : isToday ? 'today' : '';
+    html += `<div class="streak-dot ${cls}" title="${dateStr}">${days[i]}</div>`;
+  }
+  bar.innerHTML = html;
+
+  // Week streak in constStrip
+  renderWeekStreak();
+}
+
+function renderWeekStreak() {
+  const bar = document.getElementById('weekStreakBar');
+  if (!bar) return;
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const now = new Date();
+  const currentDay = now.getDay();
+  const dayOffset = currentDay === 0 ? 6 : currentDay - 1;
+  let html = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(now);
+    d.setDate(d.getDate() - dayOffset + i);
+    const isToday = i === dayOffset;
+    const dateStr = d.toISOString().split('T')[0];
+    const hasActivity = state.tasks.some(t =>
+      t.done && t.completedAt && t.completedAt.startsWith(dateStr)
+    );
+    const cls = hasActivity ? 'completed' : isToday ? 'today' : '';
+    html += `<div class="streak-dot ${cls}">${days[i]}</div>`;
+  }
+  bar.innerHTML = html;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   STATS
+═══════════════════════════════════════════════════════════ */
+function updateStats() {
+  const completed = state.tasks.filter(t => t.done).length;
+  const total = state.tasks.length;
+  const notes = state.notes.length;
+
+  document.getElementById('statCompleted').textContent = completed;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statNotes').textContent = notes;
+  document.getElementById('milestoneVal').textContent = `${completed} Tasks`;
+  document.getElementById('coupleScore').textContent = state.lovePoints || 0;
+
+  // Streak count
+  let streak = 0;
+  const now = new Date();
+  for (let i = 0; i < 365; i++) {
+    const d = new Date(now);
+    d.setDate(d.getDate() - i);
+    const dateStr = d.toISOString().split('T')[0];
+    const hasAny = state.tasks.some(t =>
+      t.done && t.completedAt && t.completedAt.startsWith(dateStr)
+    );
+    if (hasAny) streak++;
+    else if (i > 0) break;
+  }
+  document.getElementById('statStreak').textContent = streak;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PROGRESS PAGE
+═══════════════════════════════════════════════════════════ */
+function renderProgress() {
+  const calc = (owner, session) => {
+    const f = state.tasks.filter(t => t.owner === owner && t.session === session);
+    if (!f.length) return 0;
+    return Math.round((f.filter(t => t.done).length / f.length) * 100);
+  };
+
+  const calcGrowth = (owner) => {
+    const g = state.goals.filter(go => go.owner === owner);
+    if (!g.length) return 0;
+    return Math.round(g.reduce((acc, go) => acc + (go.progress || 0), 0) / g.length);
+  };
+
+  const set = (elId, pct) => {
+    const el = document.getElementById(elId);
+    if (el) { el.style.width = pct + '%'; }
+  };
+  const setTxt = (elId, pct) => {
+    const el = document.getElementById(elId);
+    if (el) el.textContent = pct + '%';
+  };
+
+  const damiD = calc('dami', 'daily');
+  const damiM = calc('dami', 'monthly');
+  const damiY = calc('dami', 'yearly');
+  const damiG = calcGrowth('dami');
+  const aishaD = calc('aisha', 'daily');
+  const aishaM = calc('aisha', 'monthly');
+  const aishaY = calc('aisha', 'yearly');
+  const aishaG = calcGrowth('aisha');
+
+  setTimeout(() => {
+    set('sdDamiDaily', damiD); setTxt('spDamiDaily', damiD);
+    set('sdDamiMonthly', damiM); setTxt('spDamiMonthly', damiM);
+    set('sdDamiYearly', damiY); setTxt('spDamiYearly', damiY);
+    set('sdDamiGrowth', damiG); setTxt('spDamiGrowth', damiG);
+    set('sdAishaDaily', aishaD); setTxt('spAishaDaily', aishaD);
+    set('sdAishaMonthly', aishaM); setTxt('spAishaMonthly', aishaM);
+    set('sdAishaYearly', aishaY); setTxt('spAishaYearly', aishaY);
+    set('sdAishaGrowth', aishaG); setTxt('spAishaGrowth', aishaG);
+
+    // Donuts
+    const circ = 351.86;
+    const damiEl = document.getElementById('donutDami');
+    const aishaEl = document.getElementById('donutAisha');
+    if (damiEl) {
+      damiEl.style.strokeDashoffset = circ - (damiD / 100) * circ;
+      document.getElementById('donutDamiPct').textContent = damiD + '%';
+    }
+    if (aishaEl) {
+      aishaEl.style.strokeDashoffset = circ - (aishaD / 100) * circ;
+      document.getElementById('donutAishaPct').textContent = aishaD + '%';
+    }
+  }, 100);
+
+  renderWeekStreak();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GOALS (Personal Growth)
+═══════════════════════════════════════════════════════════ */
+function renderGoals() {
+  renderGoalList('dami', 'damiGoalsList');
+  renderGoalList('aisha', 'aishaGoalsList');
+  renderGoalList('joint', 'jointGoalsList');
+}
+
+function renderGoalList(owner, containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const goals = state.goals.filter(g => g.owner === owner);
+
+  if (!goals.length) {
+    container.innerHTML = `<div class="empty-state" style="padding:30px 20px;">
+      <div class="empty-icon">🌱</div>
+      <div class="empty-title" style="font-size:16px;">No goals yet</div>
+    </div>`;
+    return;
+  }
+
+  const ownerClass = { dami: 'dami', aisha: 'aisha', joint: 'dami' };
+  container.innerHTML = goals.map(g => `
+    <div class="goal-card">
+      <div class="goal-card-title">${escapeHtml(g.title)}</div>
+      ${g.note ? `<div class="goal-card-note">${escapeHtml(g.note)}</div>` : ''}
+      <div class="goal-progress-bar">
+        <div class="goal-progress-fill ${ownerClass[g.owner]}" style="width:${g.progress || 0}%"></div>
+      </div>
+      <div class="goal-meta">
+        <span class="goal-pct">${g.progress || 0}%</span>
+        <div style="display:flex;gap:6px;">
+          <button class="goal-update-btn" onclick="openProgressModal('${g.id}')">Update</button>
+          <button class="goal-update-btn" style="color:#e07070;border-color:rgba(224,112,112,0.3);" onclick="deleteGoal('${g.id}')">✕</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GOAL MODAL
+═══════════════════════════════════════════════════════════ */
+function openGoalModal(owner) {
+  goalModalOwner = owner;
+  const labels = { dami: "Damilare's Goal", aisha: "Ifemi's Goal", joint: 'Joint Goal' };
+  document.getElementById('goalModalTitle').textContent = labels[owner] || 'Add Goal';
+  document.getElementById('goalTitleInput').value = '';
+  document.getElementById('goalNoteInput').value = '';
+  document.getElementById('goalProgressInput').value = 0;
+  document.getElementById('goalModal').classList.add('open');
+}
+
+function closeGoalModal() {
+  document.getElementById('goalModal').classList.remove('open');
+}
+
+document.getElementById('saveGoalBtn').addEventListener('click', () => {
+  const title = document.getElementById('goalTitleInput').value.trim();
+  if (!title) { showToast('Please enter a goal title'); return; }
+
+  state.goals.push({
+    id: Date.now() + Math.random(),
+    title,
+    note: document.getElementById('goalNoteInput').value.trim(),
+    category: document.getElementById('goalCategoryInput').value,
+    progress: parseInt(document.getElementById('goalProgressInput').value) || 0,
+    owner: goalModalOwner,
+    createdAt: new Date().toISOString()
+  });
+  state.lovePoints += 15;
+  saveState();
+  closeGoalModal();
+  renderGoals();
+  updateStats();
+  showToast('Goal added ✦');
+  spawnHeartsCenter();
+});
+
+document.getElementById('goalModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('goalModal')) closeGoalModal();
+});
+
+/* ═══════════════════════════════════════════════════════════
+   PROGRESS MODAL
+═══════════════════════════════════════════════════════════ */
+function openProgressModal(goalId) {
+  progressGoalId = goalId;
+  const goal = state.goals.find(g => String(g.id) === String(goalId));
+  if (!goal) return;
+  const slider = document.getElementById('progressUpdateInput');
+  slider.value = goal.progress || 0;
+  document.getElementById('progressUpdateVal').textContent = (goal.progress || 0) + '%';
+  document.getElementById('progressModal').classList.add('open');
+}
+
+function closeProgressModal() {
+  document.getElementById('progressModal').classList.remove('open');
+}
+
+document.getElementById('progressUpdateInput').addEventListener('input', function() {
+  document.getElementById('progressUpdateVal').textContent = this.value + '%';
+});
+
+document.getElementById('saveProgressBtn').addEventListener('click', () => {
+  const goal = state.goals.find(g => String(g.id) === String(progressGoalId));
+  if (!goal) return;
+  goal.progress = parseInt(document.getElementById('progressUpdateInput').value);
+  saveState();
+  closeProgressModal();
+  renderGoals();
+  showToast(`Progress updated to ${goal.progress}% ✦`);
+  if (goal.progress === 100) spawnHeartsCenter();
+});
+
+document.getElementById('progressModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('progressModal')) closeProgressModal();
+});
+
+function deleteGoal(id) {
+  state.goals = state.goals.filter(g => String(g.id) !== String(id));
+  saveState();
+  renderGoals();
+  updateStats();
+  showToast('Goal removed');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   JOURNAL
+═══════════════════════════════════════════════════════════ */
+document.getElementById('saveNoteBtn').addEventListener('click', saveNote);
+
+function saveNote() {
+  const title = document.getElementById('noteTitle').value.trim();
+  const body = document.getElementById('noteBody').value.trim();
+  if (!title && !body) { showToast('Please write something beautiful ✦'); return; }
+
+  state.notes.unshift({
+    id: Date.now() + Math.random(),
+    title: title || 'Untitled',
+    body,
+    mood: selectedMood,
+    owner: document.getElementById('noteOwner').value,
+    createdAt: new Date().toISOString()
+  });
+  state.lovePoints += 8;
+  saveState();
+
+  document.getElementById('noteTitle').value = '';
+  document.getElementById('noteBody').value = '';
+  renderJournal();
+  updateStats();
+  showToast('Note saved with love ✦');
+  spawnHeartsCenter();
+}
+
+function renderJournal() {
+  const container = document.getElementById('journalEntries');
+  if (!state.notes.length) {
+    container.innerHTML = `<div class="empty-state">
+      <div class="empty-icon">📖</div>
+      <div class="empty-title">No notes yet</div>
+      <div class="empty-sub">Write your first love note above</div>
+    </div>`;
+    return;
+  }
+
+  container.innerHTML = state.notes.map(note => {
+    const d = new Date(note.createdAt);
+    const dateStr = d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+    const ownerLabel = note.owner === 'dami' ? 'Damilare' : 'Ifemi';
+    return `<div class="journal-entry-card">
+      <div class="je-header">
+        <div class="je-title">${escapeHtml(note.title)}</div>
+        <div class="je-meta">
+          <span class="je-mood">${note.mood}</span>
+          <span class="je-owner ${note.owner}">${ownerLabel}</span>
+          <span class="je-date">${dateStr}</span>
+          <button class="task-action-btn delete" onclick="deleteNote('${note.id}')" style="width:26px;height:26px;font-size:11px;">✕</button>
+        </div>
+      </div>
+      ${note.body ? `<div class="je-body">${escapeHtml(note.body)}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function deleteNote(id) {
+  state.notes = state.notes.filter(n => String(n.id) !== String(id));
+  saveState();
+  renderJournal();
+  updateStats();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════════════════════ */
+let toastTimeout;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FLOATING HEARTS
+═══════════════════════════════════════════════════════════ */
+function spawnHearts(event) {
+  const hearts = ['💕','✨','🌹','💫','❤️','🌸'];
+  for (let i = 0; i < 5; i++) {
+    const el = document.createElement('div');
+    el.className = 'floating-heart';
+    el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    el.style.left = (event.clientX + (Math.random()-0.5)*60) + 'px';
+    el.style.top = (event.clientY + (Math.random()-0.5)*40) + 'px';
+    el.style.animationDelay = (Math.random()*0.3) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+}
+
+function spawnHeartsCenter() {
+  const hearts = ['💕','✨','🌹','💫','❤️'];
+  for (let i = 0; i < 6; i++) {
+    const el = document.createElement('div');
+    el.className = 'floating-heart';
+    el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    el.style.left = (window.innerWidth/2 + (Math.random()-0.5)*120) + 'px';
+    el.style.top = (window.innerHeight*0.6 + (Math.random()-0.5)*60) + 'px';
+    el.style.animationDelay = (Math.random()*0.5) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   UTILITY
+═══════════════════════════════════════════════════════════ */
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TIMER AUTO-UPDATE
+═══════════════════════════════════════════════════════════ */
+setInterval(() => {
+  if (currentPage === 'goals' && currentSession === 'daily') renderTasks();
+}, 30000);
+
+/* ═══════════════════════════════════════════════════════════
+   BOOT APP (called after IDB is ready)
+═══════════════════════════════════════════════════════════ */
+function bootApp() {
+  // Always enforce correct couple date
+  state.coupleDate = '2026-02-07';
+  if (!state.memories) state.memories = [];
+
+  renderTasks();
+  updateStats();
+
+  // Populate default data if first time
+  if (!state.tasks.length && !state.goals.length && !state.notes.length) {
+  state.tasks = [
+    {
+      id: 1, title: 'Morning run together', note: 'Lets do 5km at the park 🌅',
+      time: '06:30', category: 'health', priority: 'high',
+      session: 'daily', owner: 'joint', done: false,
+      createdAt: new Date().toISOString(), completedAt: null
+    },
+    {
+      id: 2, title: 'Read 30 pages of book', note: 'Currently reading: Atomic Habits',
+      time: '08:00', category: 'learning', priority: 'medium',
+      session: 'daily', owner: 'dami', done: false,
+      createdAt: new Date().toISOString(), completedAt: null
+    },
+    {
+      id: 3, title: 'Skin care routine', note: 'Never skip this, Ifemi! 💕',
+      time: '07:00', category: 'health', priority: 'medium',
+      session: 'daily', owner: 'aisha', done: false,
+      createdAt: new Date().toISOString(), completedAt: null
+    },
+    {
+      id: 4, title: 'Save ₦50,000 this month', note: 'For our vacation fund',
+      time: null, category: 'finance', priority: 'high',
+      session: 'monthly', owner: 'joint', done: false,
+      createdAt: new Date().toISOString(), completedAt: null
+    },
+    {
+      id: 5, title: 'Complete portfolio redesign', note: 'New projects to showcase',
+      time: null, category: 'work', priority: 'high',
+      session: 'monthly', owner: 'dami', done: false,
+      createdAt: new Date().toISOString(), completedAt: null
+    },
+    {
+      id: 6, title: 'Travel to at least 3 places', note: 'Our adventure list 🌍',
+      time: null, category: 'fun', priority: 'high',
+      session: 'yearly', owner: 'joint', done: false,
+      createdAt: new Date().toISOString(), completedAt: null
+    }
+  ];
+  state.goals = [
+    { id: 10, title: 'Build muscle & stay fit', note: 'Gym 4x a week minimum', category: 'health', progress: 35, owner: 'dami', createdAt: new Date().toISOString() },
+    { id: 11, title: 'Launch my own project', note: 'That startup idea we talked about', category: 'career', progress: 20, owner: 'dami', createdAt: new Date().toISOString() },
+    { id: 12, title: 'Master French cuisine', note: 'I want to cook the best meals for us', category: 'learning', progress: 50, owner: 'aisha', createdAt: new Date().toISOString() },
+    { id: 13, title: 'Financial independence by 30', note: 'Steady savings and investments', category: 'finance', progress: 25, owner: 'aisha', createdAt: new Date().toISOString() },
+    { id: 14, title: 'Buy our first home together', note: 'Our dream space', category: 'finance', progress: 15, owner: 'joint', createdAt: new Date().toISOString() },
+    { id: 15, title: 'Travel to Paris & Bali', note: 'Two trips, two memories forever', category: 'fun', progress: 10, owner: 'joint', createdAt: new Date().toISOString() }
+  ];
+  state.notes = [
+    { id: 20, title: 'Why I love you, Ifemi', body: 'Your smile is the first thing I think about every morning. Building this life with you makes everything feel possible. — Damilare', mood: '🌹', owner: 'dami', createdAt: new Date().toISOString() },
+    { id: 21, title: 'My promise to us', body: 'I promise to grow with you, not just beside you. Every goal we set, every dream we chase — I am all in. — Aisha', mood: '💕', owner: 'aisha', createdAt: new Date().toISOString() }
+  ];
+  state.lovePoints = 0;
+  saveState();
+  renderTasks();
+  updateStats();
+  }
+} // end bootApp
+
+/* ═══════════════════════════════════════════════════════════
+   MEMORIES — UPLOAD (uses IndexedDB)
+═══════════════════════════════════════════════════════════ */
+let memCurrentFilter = 'all';
+let memCurrentView   = 'mosaic';
+let lightboxIndex    = 0;
+let lightboxFiltered = [];
+let pendingFiles     = [];
+
+/* ═══════════════════════════════════════════════════════════
+   UPLOAD ZONE — fixed: drop area separate from meta form
+═══════════════════════════════════════════════════════════ */
+const dropArea     = document.getElementById('uploadDropArea');
+const fileInput    = document.getElementById('memoryFileInput');
+const metaForm     = document.getElementById('uploadMetaRow');
+const confirmBtn   = document.getElementById('confirmUploadBtn');
+const cancelBtn    = document.getElementById('cancelUploadBtn');
+
+// Drag & drop events on the drop area only
+dropArea.addEventListener('dragover', e => { e.preventDefault(); dropArea.classList.add('drag-over'); });
+dropArea.addEventListener('dragleave', () => dropArea.classList.remove('drag-over'));
+dropArea.addEventListener('drop', e => {
+  e.preventDefault();
+  dropArea.classList.remove('drag-over');
+  handleFiles(e.dataTransfer.files);
+});
+
+// File input change (triggered by clicking the drop area)
+fileInput.addEventListener('change', e => {
+  if (e.target.files && e.target.files.length) handleFiles(e.target.files);
+});
+
+function handleFiles(files) {
+  if (!files.length) return;
+  pendingFiles = Array.from(files);
+
+  // Set today's date
+  document.getElementById('memDateTag').value = new Date().toISOString().split('T')[0];
+
+  // Show previews inside the meta form's preview container
+  const previewEl = document.getElementById('uploadPreviews');
+  previewEl.innerHTML = '';
+  pendingFiles.forEach(file => {
+    const url = URL.createObjectURL(file);
+    const img = document.createElement('img');
+    img.src = url;
+    previewEl.appendChild(img);
+  });
+
+  // Show the meta form (it's outside the drop area — no overlay issues)
+  metaForm.classList.add('visible');
+  showToast(`${pendingFiles.length} photo${pendingFiles.length > 1 ? 's' : ''} selected — fill in details & save ✦`);
+}
+
+function resetUploadUI() {
+  pendingFiles = [];
+  fileInput.value = '';
+  document.getElementById('memCaption').value = '';
+  document.getElementById('uploadPreviews').innerHTML = '';
+  metaForm.classList.remove('visible');
+  confirmBtn.textContent = '✦ Save to Our Memories';
+  confirmBtn.disabled = false;
+}
+
+cancelBtn.addEventListener('click', resetUploadUI);
+
+confirmBtn.addEventListener('click', async () => {
+  if (!pendingFiles.length) { showToast('Please select photos first'); return; }
+
+  const caption = document.getElementById('memCaption').value.trim();
+  const dateTag = document.getElementById('memDateTag').value || new Date().toISOString().split('T')[0];
+  const tag     = document.getElementById('memTag').value;
+
+  confirmBtn.textContent = 'Saving...';
+  confirmBtn.disabled = true;
+
+  try {
+    for (const file of pendingFiles) {
+      const src = await fileToBase64(file);
+      const id  = String(Date.now() + Math.random());
+      const mem = {
+        id,
+        caption: caption || 'A beautiful moment',
+        tag,
+        dateTag,
+        src,
+        favourite: false,
+        createdAt: new Date().toISOString()
+      };
+      state.memories.unshift(mem);
+      try { await idbSaveImage(id, src); } catch(e) { console.warn('IDB save failed', e); }
+    }
+
+    state.lovePoints += pendingFiles.length * 5;
+    saveState();
+    resetUploadUI();
+    renderMemories();
+    updateStats();
+    showToast(`Memory saved to our universe ✦`);
+    spawnHeartsCenter();
+  } catch(err) {
+    console.error('Upload error:', err);
+    showToast('Something went wrong, try again');
+    confirmBtn.textContent = '✦ Save to Our Memories';
+    confirmBtn.disabled = false;
+  }
+});
+
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FILTER BUTTONS
+═══════════════════════════════════════════════════════════ */
+document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.gallery-filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    memCurrentFilter = btn.dataset.filter;
+    renderMemories();
+  });
+});
+
+/* ═══════════════════════════════════════════════════════════
+   VIEW TOGGLE
+═══════════════════════════════════════════════════════════ */
+document.querySelectorAll('.view-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    memCurrentView = btn.dataset.view;
+    renderMemories();
+  });
+});
+
+/* ═══════════════════════════════════════════════════════════
+   RENDER MEMORIES
+═══════════════════════════════════════════════════════════ */
+function renderMemories() {
+  const mosaic   = document.getElementById('mosaicGallery');
+  const timeline = document.getElementById('timelineGallery');
+  const empty    = document.getElementById('memEmptyState');
+
+  // Filter
+  let mems = [...state.memories];
+  if (memCurrentFilter === 'favourites') {
+    mems = mems.filter(m => m.favourite);
+  } else if (memCurrentFilter !== 'all') {
+    mems = mems.filter(m => m.tag === memCurrentFilter);
+  }
+
+  lightboxFiltered = mems;
+
+  // Stats
+  const now = new Date();
+  const thisMonth = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  document.getElementById('memTotalCount').textContent = state.memories.length;
+  document.getElementById('memMonthCount').textContent = state.memories.filter(m => m.createdAt.startsWith(thisMonth)).length;
+  document.getElementById('memFavCount').textContent   = state.memories.filter(m => m.favourite).length;
+  document.getElementById('galleryCount').textContent  = `${mems.length} photo${mems.length !== 1 ? 's' : ''}`;
+
+  if (!mems.length) {
+    mosaic.innerHTML = '';
+    timeline.style.display = 'none';
+    mosaic.style.display = 'none';
+    empty.style.display = 'flex';
+    return;
+  }
+  empty.style.display = 'none';
+
+  if (memCurrentView === 'timeline') {
+    mosaic.style.display = 'none';
+    timeline.style.display = 'block';
+    renderTimelineView(mems);
+  } else {
+    timeline.style.display = 'none';
+    mosaic.style.display = '';
+    renderMosaicView(mems, memCurrentView);
+  }
+}
+
+/* ─── Mosaic / Polaroid ─── */
+function renderMosaicView(mems, viewType) {
+  const mosaic = document.getElementById('mosaicGallery');
+  const tilts = [-3, -1.5, 0, 1.5, 3, -2, 2, -1, 1];
+
+  mosaic.innerHTML = mems.map((mem, i) => {
+    const tilt = tilts[i % tilts.length];
+    const isPolaroid = viewType === 'polaroid';
+    const favClass = mem.favourite ? 'fav-active' : '';
+    const d = new Date(mem.dateTag || mem.createdAt);
+    const dateStr = d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+    const tagEmojis = { date:'💕', adventure:'🌍', home:'🏠', celebration:'🎉', everyday:'☀️', milestone:'🏆', silly:'😂' };
+
+    const cardStyle = isPolaroid ? `style="--card-tilt:${tilt}deg"` : '';
+    const cardClass = isPolaroid ? 'memory-card style-polaroid' : 'memory-card';
+    const animDelay = (i * 0.05).toFixed(2);
+
+    return `
+      <div class="${cardClass}" ${cardStyle} data-index="${i}" style="animation-delay:${animDelay}s;">
+        <img src="${mem.src}" alt="${escapeHtml(mem.caption)}" loading="lazy">
+        ${isPolaroid
+          ? `<div class="mem-caption" style="color:#3a2a1a;">${escapeHtml(mem.caption)}</div>
+             <div style="text-align:center;font-size:11px;color:#7a6a5a;font-family:var(--font-ui);letter-spacing:0.1em;margin-top:2px;">${dateStr}</div>`
+          : `<div class="memory-overlay">
+               <div class="mem-caption">${escapeHtml(mem.caption)}</div>
+               <div class="mem-date">${tagEmojis[mem.tag] || '📸'} ${dateStr}</div>
+             </div>`
+        }
+        <button class="mem-heart ${favClass}" data-id="${mem.id}" onclick="toggleFav(event,'${mem.id}')" title="Favourite">
+          ${mem.favourite ? '❤️' : '🤍'}
+        </button>
+        <button class="mem-delete" data-id="${mem.id}" onclick="deleteMemory(event,'${mem.id}')" title="Delete">✕</button>
+      </div>`;
+  }).join('');
+
+  // Click to open lightbox
+  mosaic.querySelectorAll('.memory-card').forEach(card => {
+    card.addEventListener('click', e => {
+      if (e.target.classList.contains('mem-heart') || e.target.classList.contains('mem-delete')) return;
+      openLightbox(parseInt(card.dataset.index));
+    });
+  });
+}
+
+/* ─── Timeline view ─── */
+function renderTimelineView(mems) {
+  const timeline = document.getElementById('timelineGallery');
+  // Group by month
+  const groups = {};
+  mems.forEach((m, i) => {
+    const d = new Date(m.dateTag || m.createdAt);
+    const key = d.toLocaleDateString('en-US', { month:'long', year:'numeric' });
+    if (!groups[key]) groups[key] = [];
+    groups[key].push({ mem: m, idx: i });
+  });
+
+  timeline.innerHTML = Object.entries(groups).map(([month, items]) => `
+    <div class="timeline-group">
+      <div class="timeline-dot">✦</div>
+      <div class="timeline-date">${month}</div>
+      <div class="timeline-photos">
+        ${items.map(({ mem, idx }) => `
+          <img class="timeline-photo" src="${mem.src}" alt="${escapeHtml(mem.caption)}"
+            data-index="${idx}" title="${escapeHtml(mem.caption)}" loading="lazy">
+        `).join('')}
+      </div>
+    </div>`).join('');
+
+  timeline.querySelectorAll('.timeline-photo').forEach(img => {
+    img.addEventListener('click', () => openLightbox(parseInt(img.dataset.index)));
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LIGHTBOX
+═══════════════════════════════════════════════════════════ */
+function openLightbox(idx) {
+  lightboxIndex = idx;
+  showLightboxImage();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function showLightboxImage() {
+  const mem = lightboxFiltered[lightboxIndex];
+  if (!mem) return;
+  const img = document.getElementById('lightboxImg');
+  img.src = mem.src;
+  document.getElementById('lightboxCaption').textContent = mem.caption || '';
+  const d = new Date(mem.dateTag || mem.createdAt);
+  document.getElementById('lightboxDate').textContent =
+    d.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' });
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+});
+
+document.getElementById('lightboxPrev').addEventListener('click', e => {
+  e.stopPropagation();
+  lightboxIndex = (lightboxIndex - 1 + lightboxFiltered.length) % lightboxFiltered.length;
+  showLightboxImage();
+});
+
+document.getElementById('lightboxNext').addEventListener('click', e => {
+  e.stopPropagation();
+  lightboxIndex = (lightboxIndex + 1) % lightboxFiltered.length;
+  showLightboxImage();
+});
+
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft')  { lightboxIndex = (lightboxIndex - 1 + lightboxFiltered.length) % lightboxFiltered.length; showLightboxImage(); }
+  if (e.key === 'ArrowRight') { lightboxIndex = (lightboxIndex + 1) % lightboxFiltered.length; showLightboxImage(); }
+});
+
+/* ═══════════════════════════════════════════════════════════
+   FAVOURITE / DELETE
+═══════════════════════════════════════════════════════════ */
+function toggleFav(e, id) {
+  e.stopPropagation();
+  const mem = state.memories.find(m => String(m.id) === String(id));
+  if (!mem) return;
+  mem.favourite = !mem.favourite;
+  saveState();
+  renderMemories();
+  showToast(mem.favourite ? '❤️ Added to favourites' : '🤍 Removed from favourites');
+}
+
+function deleteMemory(e, id) {
+  e.stopPropagation();
+  state.memories = state.memories.filter(m => String(m.id) !== String(id));
+  try { idbDeleteImage(id); } catch(e) {}
+  saveState();
+  renderMemories();
+  updateStats();
+  showToast('Memory removed');
+}
+</script>
+</body>
+</html>
